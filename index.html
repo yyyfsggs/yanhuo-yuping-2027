@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>2027 跨年倒计时 · 新年快乐</title>
+  <link rel="stylesheet" href="./style.css?v=20261231-yuping" />
+</head>
+<body>
+  <canvas id="gl" aria-label="WebGL 粒子烟花与跨年倒计时"></canvas>
+
+  <header class="hud">
+    <div class="brand" aria-label="海上烟火 · 雨萍的专属会场"><img class="brand-meme" src="./assets/xuan-ge-meme.png" alt="" width="56" height="56" /><span class="brand-name">雨萍的专属会场</span></div>
+    <button id="sound" aria-pressed="false">开启声音</button>
+    <button id="btnFullscreen" aria-label="全屏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+  </header>
+  <a class="preview" id="preview" href="?demo=1"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 3L17 10 5 17Z"/></svg>开始倒数</a>
+  <main class="overlay" id="overlay">
+    <!-- 阶段一：距离 2027 年还有 -->
+    <section class="phase phase-wait" id="phaseWait">
+      <p class="phase-title">距离 2027 年元旦还有</p>
+      <div class="clock" role="timer" aria-label="距离 2027 年元旦的剩余时间">
+        <div class="unit"><span class="num" id="cdDays">00</span><span class="label">天</span></div>
+        <div class="unit"><span class="num" id="cdHours">00</span><span class="label">时</span></div>
+        <div class="unit"><span class="num" id="cdMinutes">00</span><span class="label">分</span></div>
+        <div class="unit"><span class="num" id="cdSeconds">00</span><span class="label">秒</span></div>
+      </div>
+      <p class="phase-sub">2027 · 01 · 01</p>
+    </section>
+
+    <!-- 阶段二：最后 3 秒大数字倒数 -->
+    <section class="phase phase-final" id="phaseFinal">
+      <div class="big-number" id="finalNumber" aria-live="assertive">3</div>
+      <p class="final-sub">一起迎接 2027</p>
+    </section>
+
+    <!-- 阶段三：零点之后 -->
+    <section class="phase phase-celebrate" id="phaseCelebrate">
+      <h1>新年快乐</h1>
+      <p>愿新的一年，你勇敢去追心中的光，</p>
+      <p>光会来找你，风会绕着你，好运会等着你。</p>
+    </section>
+  </main>
+
+  <div class="error" id="error" hidden>
+    <p class="error-title">无法启动 WebGL2</p>
+    <p class="error-detail" id="errorDetail"></p>
+    <p class="error-hint">请使用支持 WebGL2 的现代浏览器（Chrome / Edge / Firefox / Safari 15+），并确认未禁用硬件加速。</p>
+  </div>
+
+  <noscript>
+    <div class="error">
+      <p class="error-title">需要启用 JavaScript</p>
+      <p class="error-detail">这是一个基于 WebGL2 的跨年倒计时页面，请启用 JavaScript 后刷新。</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="./src/main.js?v=20261231-yuping"></script>
+</body>
+</html>
+

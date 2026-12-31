@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+body{margin:0;background:#050a20;color:#fff5dd;font:16px "Microsoft Yahei",sans-serif;overflow:hidden}
+#gl,.overlay{position:fixed;inset:0;width:100%;height:100%}
+.overlay{pointer-events:none;text-align:center;text-shadow:0 2px 14px #03041b,0 0 28px #050b2a}
+.hud,.brand,.preview,button,.phase-title,.phase-sub{display:flex;align-items:center;justify-content:center}
+.hud{position:fixed;inset:4vh 3.4vw auto;justify-content:space-between;color:#ffe1a7}
+.brand{font:600 20px SimSun,serif;letter-spacing:.16em;gap:11px;white-space:nowrap;text-shadow:0 1px 12px #03041b,0 0 20px #ffb75233}
+.brand-meme{width:56px;height:56px;flex:none;object-fit:cover;border-radius:17px;background:#fafafa;border:1px solid #ffe1aa99;box-shadow:0 3px 16px #0007,0 0 22px #ffc56b38}
+.brand-name{padding-right:.16em}
+button,.preview{cursor:pointer;color:#ffedcf;background:#0b142b88;border:1px solid #ffe1aa66;border-radius:50px;transition:.4s}
+button{width:42px;height:42px}
+button svg{width:22px}
+#sound{margin-left:auto;margin-right:10px;width:auto;height:38px;padding:0 14px;font-size:13px}
+#sound[aria-pressed=true]{border-color:#f3c779;color:#ffd486;background:#182343cc}
+@media(max-width:380px){#sound{padding:0 8px;font-size:12px;margin-right:5px}.brand{gap:6px;letter-spacing:.06em;font-size:14px}.brand-meme{width:40px;height:40px;border-radius:12px}.brand-name{padding-right:.06em}}
+.preview{position:fixed;bottom:max(6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);height:44px;padding:0 23px;gap:9px;font-size:14px;letter-spacing:.1em;text-decoration:none;white-space:nowrap;backdrop-filter:blur(12px)}
+.preview svg{width:16px}
+button:hover,.preview:hover{background:#ffe1a7;color:#151938}
+.nohud .hud,.nohud .preview,[hidden]{display:none!important}
+html:not([data-phase=wait]) .idle #sound,html:not([data-phase=wait]) .idle #btnFullscreen,html:fullscreen .idle #sound,html:fullscreen .idle #btnFullscreen{opacity:0;pointer-events:none}
+html:not([data-phase=wait]) .idle .preview:not(:focus),html:fullscreen .idle .preview{opacity:0}
+.phase{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;display:none}
+.is-active{display:block}
+p,h1{margin:0}
+.phase-title,.final-sub{font:clamp(15px,min(2vw,3vh),32px) SimSun,serif;letter-spacing:.26em;color:#ffe1a7}
+.phase-title:before,.phase-title:after{content:"";width:min(6vw,10vh);height:1px;background:linear-gradient(90deg,transparent,#ffda97);margin:0 1em}
+.phase-title:after{transform:rotate(180deg)}
+.clock{display:flex;justify-content:center;gap:.26em;font: min(9vw,14vh) "Times New Roman",serif;margin:.22em 0 .34em}
+.unit{position:relative;display:grid;gap:.09em;min-width:1.08em}
+.unit:not(:last-child):after{content:":";position:absolute;top:.55em;right:-.33em;font-size:.48em;color:#ecc791}
+.num{line-height:1;color:#fff1cd;text-shadow:0 0 25px #ffb45544,0 2px 16px #080621}
+.label{font:clamp(12px,2vh,20px) SimSun,serif;color:#ffdea7}
+.phase-sub{font:clamp(12px,1.9vh,22px) Georgia,serif;letter-spacing:.35em;color:#ebe6fc}
+.phase-final{top:60%}
+.big-number{position:absolute;clip-path:inset(100%)}
+.phase-celebrate{top:50%;font:min(3.15vh,2.06vw,42px)/1.85 SimSun,serif;letter-spacing:.1em}
+h1{position:absolute;bottom:100%;width:100%;font-size:1.16em;font-weight:normal;color:#ffe0a0;letter-spacing:.36em;padding-left:.36em;margin-bottom:.16em}
+.phase-celebrate>*{animation:rise 1s .5s both}
+.phase-celebrate p{animation-delay:1.5s}
+.phase-celebrate p+p{animation-delay:2.4s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.wish{position:absolute;white-space:pre;line-height:1.65;color:#fff0c7;font-family:KaiTi,STKaiti,SimSun,serif;
+ text-shadow:0 1px 4px #03051a,0 0 8px #03051a,0 0 16px #ffbb59;will-change:transform,opacity}
+.wish:nth-of-type(3n+2){color:#e0f4ff;text-shadow:0 1px 5px #03051a,0 0 12px #427fff}
+.wish:nth-of-type(3n){color:#ffe3e5;text-shadow:0 1px 5px #03051a,0 0 12px #ff5d79}
+.error{position:fixed;inset:0;padding:20vh 10%;background:#081129}
+@media(max-aspect-ratio:1/1){
+ .clock{font-size:15vw;margin:.4em 0 .5em}
+ .phase-title,.final-sub{font-size:4vw}
+ .hud{inset:3vh 5vw auto}
+ .phase-wait{top:37%}
+
+ .brand{font-size:clamp(14px,2.1vw,16px);letter-spacing:.08em;gap:8px}
+ .phase{filter:drop-shadow(0 0 6px #050826)}
+}
+
+@media(max-aspect-ratio:31/20){
+ .phase-celebrate{font-size:min(4.32vw,3.15vh);letter-spacing:.06em}
+}
+.wish{filter:drop-shadow(0 1px 4px #03051a)}
